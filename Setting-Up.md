@@ -37,7 +37,24 @@ I'm expecting you know Lua. If you don't, I honestly don't know what you're doin
 * You should never redefine `init`, `update`, `uninit` and the `bm` table or the contents of `bm`.
 
 ### Binding functions
-TODO
+Functions can be bound to any region part of the grid. The regions are identified by a horizontal and vertical index, ranging from 1 to 9. The same region can support multiple bound functions, simply done by calling the bind function again.
+
+`bm.bind(hIndex, vIndex, func)`
+
+![](https://raw.githubusercontent.com/Silverfeelin/Starbound-BindMenu/master/readme/grid.png)  
+*Image showing the indices on the default interface.*
+
+#### Examples
+
+```lua
+function myFunction()
+  sb.logInfo("test")
+end
+
+bm.bind(3,2, function() --[[code]] end)
+bm.bind(3,2, function() --[[other code]] end)
+bm.bind(4,2, myFunction)
+```
 
 ### Queueing functions.
 TODO
