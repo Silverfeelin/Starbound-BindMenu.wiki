@@ -57,7 +57,31 @@ bm.bind(4,2, myFunction)
 ```
 
 ### Queueing functions.
-TODO
+Queueing functions will make the next left mouse button press run the queued function.
+
+`bm.queue(func)`
+
+Functions in the queue will:
+ * Prevent other regions from activating.
+ * Persist and work even when the menu is toggled.
+
+#### Examples
+```lua
+function myFunction()
+  sb.logInfo("test")
+end
+
+function myQueueFunction()
+  bm.queue(myFunction)
+end
+
+bm.bind(5,2, myQueueFunction)
+bm.bind(6,2, function()
+  bm.queue(function()
+    sb.logInfo("Queued function called!")
+  end)
+end)
+```
 
 ## Setting up your Interface
 As the Bind Menu mod is loaded before your own mod, you can overwrite the existing interface. It is highly recommended to simply draw on top of a copy of the existing interface, without changing the structure or size of the main interface.
