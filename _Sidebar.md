@@ -1,5 +1,6 @@
 ### Quick Reference
 * [[Installation]]
+* [[Setting Up]]
 * [[Usage]]
 
 ----
